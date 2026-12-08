@@ -1,0 +1,12 @@
+perturbation,decisions,verdict_changes,changes_flagged_for_review,location_flag_changes,details
+darker (x0.70),52,1,1,0,BG_00_TestImage3.png#25 ABSENT->PRESENT
+brighter (x1.30),52,0,0,0,
+warm white balance,52,0,0,0,
+gamma 0.7,52,0,0,0,
+gamma 1.4,52,0,0,0,
+sensor noise (sigma 8),52,1,0,0,BG_00_TestImage3.png#25 ABSENT->PRESENT
+defocus blur (sigma 2.5),52,1,0,0,BG_00_TestImage3.png#25 ABSENT->PRESENT
+JPEG quality 40,52,1,1,0,BG_00_TestImage3.png#25 ABSENT->PRESENT
+camera shift 25 px,52,1,1,1,BG_00_TestImage2.png#8 displaced False->True; BG_00_TestImage3.png#25 ABSENT->PRESENT
+camera roll 0.8 deg,52,0,0,0,
+camera distance +2%,52,5,5,0,BG_00.png#32 PRESENT->ABSENT; BG_00_TestImage.png#32 PRESENT->ABSENT; BG_00_TestImage2.png#32 PRESENT->ABSENT; BG_00_TestImage3.png#25 ABSENT->PRESENT; BG_00_TestImage3.png#32 PRESENT->ABSENT

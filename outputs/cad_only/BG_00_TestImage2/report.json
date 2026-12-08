@@ -1,0 +1,1194 @@
+{
+  "sample": "sample_00",
+  "image": "BG_00_TestImage2.png",
+  "mode": "cad_only",
+  "presence_threshold": 0.5,
+  "counts": {
+    "present": 13,
+    "absent": 0,
+    "not_evaluable": 19,
+    "displaced": 0
+  },
+  "pose_check": {
+    "passed": true,
+    "score": 0.7159,
+    "minimum": 0.5
+  },
+  "mm_per_px": 0.078296,
+  "alignment": {
+    "cad_to_photo": {
+      "method": "outline-search",
+      "applied": true,
+      "score_before": 0.528972,
+      "score_after": 0.715888,
+      "residual_px": 1.0,
+      "shift_px": 26.681438,
+      "homography": [
+        [
+          1.016301,
+          -0.00679,
+          -20.748523
+        ],
+        [
+          0.00298,
+          1.005939,
+          -6.706661
+        ],
+        [
+          3e-06,
+          -3e-06,
+          0.999987
+        ]
+      ]
+    }
+  },
+  "parts": [
+    {
+      "stencil": 1,
+      "node_id": 0,
+      "name": "side_cover",
+      "display_name": "Side cover #1",
+      "type": "structure",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (4380 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 4380,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 2,
+      "node_id": 0,
+      "name": "box",
+      "display_name": "Box body",
+      "type": "structure",
+      "verdict": "PRESENT",
+      "confidence": 1.0,
+      "margin": 0.5,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 2704007,
+      "raw_px": 2704088,
+      "bbox": [
+        1247,
+        193,
+        3074,
+        2134
+      ],
+      "centroid": [
+        2127.2,
+        1145.4
+      ],
+      "signals": {
+        "scores": {
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 1.0
+        },
+        "weights": {
+          "cad_edges": 0.4444,
+          "contrast": 0.2222,
+          "outline": 0.3333
+        },
+        "raw": {
+          "cad_edges": 0.3766,
+          "outline": 0.976,
+          "contrast": 73.8444
+        }
+      },
+      "location": {
+        "status": "NOT_CHECKED",
+        "method": "cad_edges",
+        "dx_px": 0.0,
+        "dy_px": 0.0,
+        "offset_px": 0.0,
+        "offset_mm": null,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.0,
+        "reasons": [
+          "defines the reference frame (see alignment residual)"
+        ]
+      }
+    },
+    {
+      "stencil": 3,
+      "node_id": 0,
+      "name": "slanted_plate",
+      "display_name": "Plate #3",
+      "type": "structure",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (364 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 364,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 4,
+      "node_id": 0,
+      "name": "small_washer_2",
+      "display_name": "Small washer #4",
+      "type": "washer",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (706 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 706,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 5,
+      "node_id": 0,
+      "name": "small_washer_1",
+      "display_name": "Small washer #5",
+      "type": "washer",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (535 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 535,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 6,
+      "node_id": 0,
+      "name": "large_washer_5",
+      "display_name": "Washer \u2013 bottom-left",
+      "type": "washer",
+      "verdict": "PRESENT",
+      "confidence": 0.956,
+      "margin": 0.456,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 14119,
+      "raw_px": 14671,
+      "bbox": [
+        1511,
+        1908,
+        1746,
+        2068
+      ],
+      "centroid": [
+        1627.9,
+        1970.0
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 0.7247,
+          "outline": 0.8902
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.2735,
+          "outline": 0.6061,
+          "contrast": 17.0445,
+          "peer": 0.6923
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": 0.0777,
+        "dy_px": 8.0046,
+        "offset_px": 8.0049,
+        "offset_mm": 0.6268,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.2735,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 7,
+      "node_id": 0,
+      "name": "large_washer_4",
+      "display_name": "Washer \u2013 top-left",
+      "type": "washer",
+      "verdict": "PRESENT",
+      "confidence": 1.0,
+      "margin": 0.5,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 25834,
+      "raw_px": 26148,
+      "bbox": [
+        1398,
+        920,
+        1685,
+        1179
+      ],
+      "centroid": [
+        1544.5,
+        1021.2
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 1.0
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.2612,
+          "outline": 0.8551,
+          "contrast": 31.5568,
+          "peer": 0.7238
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -12.0741,
+        "dy_px": 6.4845,
+        "offset_px": 13.7052,
+        "offset_mm": 1.0731,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.2612,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 8,
+      "node_id": 0,
+      "name": "large_washer_3",
+      "display_name": "Washer \u2013 bottom-right",
+      "type": "washer",
+      "verdict": "PRESENT",
+      "confidence": 0.9672,
+      "margin": 0.4672,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 12619,
+      "raw_px": 12904,
+      "bbox": [
+        2555,
+        1858,
+        2785,
+        2031
+      ],
+      "centroid": [
+        2659.8,
+        1916.4
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 0.8824,
+          "outline": 0.8598
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.2978,
+          "outline": 0.5939,
+          "contrast": 19.8837,
+          "peer": 0.606
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": 15.1643,
+        "dy_px": 5.168,
+        "offset_px": 16.0208,
+        "offset_mm": 1.2544,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.2978,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 9,
+      "node_id": 0,
+      "name": "large_washer_2",
+      "display_name": "Washer \u2013 center",
+      "type": "washer",
+      "verdict": "PRESENT",
+      "confidence": 1.0,
+      "margin": 0.5,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 17257,
+      "raw_px": 17424,
+      "bbox": [
+        2038,
+        1438,
+        2291,
+        1645
+      ],
+      "centroid": [
+        2157.6,
+        1511.8
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 1.0
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.3039,
+          "outline": 0.8738,
+          "contrast": 29.7866,
+          "peer": 0.6953
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -0.3234,
+        "dy_px": 6.2596,
+        "offset_px": 6.268,
+        "offset_mm": 0.4908,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.3039,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 10,
+      "node_id": 0,
+      "name": "large_washer_1",
+      "display_name": "Washer \u2013 top-right",
+      "type": "washer",
+      "verdict": "PRESENT",
+      "confidence": 0.9333,
+      "margin": 0.4333,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 23387,
+      "raw_px": 23484,
+      "bbox": [
+        2659,
+        880,
+        2936,
+        1136
+      ],
+      "centroid": [
+        2782.3,
+        979.6
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 0.7858,
+          "contrast": 0.7614,
+          "outline": 1.0
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.23,
+          "outline": 0.6827,
+          "contrast": 17.7049,
+          "peer": 0.7622
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -18.8007,
+        "dy_px": 1.8503,
+        "offset_px": 18.8915,
+        "offset_mm": 1.4791,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.23,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 11,
+      "node_id": 0,
+      "name": "M10_nuts_5",
+      "display_name": "M10 nut #11",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (298 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 298,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 12,
+      "node_id": 0,
+      "name": "M10_nuts_4",
+      "display_name": "M10 nut #12",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (214 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 214,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 13,
+      "node_id": 0,
+      "name": "M10_nuts_3",
+      "display_name": "M10 nut #13",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (200 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 200,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 14,
+      "node_id": 0,
+      "name": "M10_nuts_2",
+      "display_name": "M10 nut #14",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (72 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 72,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 15,
+      "node_id": 0,
+      "name": "M10_nuts_1",
+      "display_name": "M10 nut #15",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (107 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 107,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 16,
+      "node_id": 0,
+      "name": "M8_nuts_3",
+      "display_name": "M8 nut \u2013 top-right",
+      "type": "hex",
+      "verdict": "PRESENT",
+      "confidence": 0.6628,
+      "margin": 0.1628,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 6464,
+      "raw_px": 6925,
+      "bbox": [
+        2577,
+        635,
+        2648,
+        746
+      ],
+      "centroid": [
+        2614.9,
+        689.7
+      ],
+      "signals": {
+        "scores": {
+          "cad_edges": 0.8107,
+          "contrast": 0.6439,
+          "outline": 0.4783
+        },
+        "weights": {
+          "cad_edges": 0.4444,
+          "contrast": 0.2222,
+          "outline": 0.3333
+        },
+        "raw": {
+          "cad_edges": 0.1673,
+          "outline": 0.4413,
+          "contrast": 15.5901
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": 5.4665,
+        "dy_px": -9.539,
+        "offset_px": 10.9943,
+        "offset_mm": 0.8608,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.1673,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 17,
+      "node_id": 0,
+      "name": "M8_nuts_6",
+      "display_name": "M8 nut #17",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (270 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 270,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 18,
+      "node_id": 0,
+      "name": "M8_nuts_5",
+      "display_name": "M8 nut #18",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (116 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 116,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 19,
+      "node_id": 0,
+      "name": "M8_nuts_4",
+      "display_name": "M8 nut #19",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (84 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 84,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 20,
+      "node_id": 0,
+      "name": "M8_nuts_1",
+      "display_name": "M8 nut #20",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (396 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 396,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 21,
+      "node_id": 0,
+      "name": "M8_nuts_2",
+      "display_name": "M8 nut #21",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (110 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 110,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 22,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "display_name": "Bolt head \u2013 bottom-right",
+      "type": "hex",
+      "verdict": "PRESENT",
+      "confidence": 1.0,
+      "margin": 0.5,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 20621,
+      "raw_px": 20628,
+      "bbox": [
+        2592,
+        1890,
+        2765,
+        2051
+      ],
+      "centroid": [
+        2677.2,
+        1971.1
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 1.0
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.2174,
+          "outline": 0.7465,
+          "contrast": 27.6009,
+          "peer": 0.6176
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -2.7217,
+        "dy_px": 11.2364,
+        "offset_px": 11.5614,
+        "offset_mm": 0.9052,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.2174,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 23,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+      "display_name": "Bolt head \u2013 center",
+      "type": "hex",
+      "verdict": "PRESENT",
+      "confidence": 0.9654,
+      "margin": 0.4654,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 25137,
+      "raw_px": 25144,
+      "bbox": [
+        2079,
+        1476,
+        2259,
+        1660
+      ],
+      "centroid": [
+        2168.3,
+        1568.1
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 0.769
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.215,
+          "outline": 0.5576,
+          "contrast": 50.8037,
+          "peer": 0.6343
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -6.8735,
+        "dy_px": -1.8246,
+        "offset_px": 7.1115,
+        "offset_mm": 0.5568,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.215,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 24,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+      "display_name": "Bolt head \u2013 top-right",
+      "type": "hex",
+      "verdict": "PRESENT",
+      "confidence": 0.87,
+      "margin": 0.37,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 30874,
+      "raw_px": 30961,
+      "bbox": [
+        2700,
+        932,
+        2917,
+        1126
+      ],
+      "centroid": [
+        2808.0,
+        1028.8
+      ],
+      "signals": {
+        "scores": {
+          "peer": 0.7637,
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 1.0
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.2273,
+          "outline": 0.7751,
+          "contrast": 58.7138,
+          "peer": 0.4909
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -13.5801,
+        "dy_px": 13.6283,
+        "offset_px": 19.2393,
+        "offset_mm": 1.5064,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.2273,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 25,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "display_name": "Bolt head \u2013 top-left",
+      "type": "hex",
+      "verdict": "PRESENT",
+      "confidence": 0.974,
+      "margin": 0.474,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 31902,
+      "raw_px": 31903,
+      "bbox": [
+        1444,
+        964,
+        1637,
+        1178
+      ],
+      "centroid": [
+        1539.3,
+        1071.8
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 0.8266
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.2052,
+          "outline": 0.5806,
+          "contrast": 35.5142,
+          "peer": 0.5589
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -6.2453,
+        "dy_px": 14.0503,
+        "offset_px": 15.3757,
+        "offset_mm": 1.2039,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.2052,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 26,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+      "display_name": "Bolt head \u2013 bottom-left",
+      "type": "hex",
+      "verdict": "PRESENT",
+      "confidence": 1.0,
+      "margin": 0.5,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 20632,
+      "raw_px": 20632,
+      "bbox": [
+        1548,
+        1942,
+        1707,
+        2104
+      ],
+      "centroid": [
+        1627.3,
+        2023.7
+      ],
+      "signals": {
+        "scores": {
+          "peer": 1.0,
+          "cad_edges": 1.0,
+          "contrast": 1.0,
+          "outline": 1.0
+        },
+        "weights": {
+          "peer": 0.55,
+          "cad_edges": 0.2,
+          "contrast": 0.1,
+          "outline": 0.15
+        },
+        "raw": {
+          "cad_edges": 0.2436,
+          "outline": 0.6806,
+          "contrast": 34.373,
+          "peer": 0.6882
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -4.3232,
+        "dy_px": 2.0559,
+        "offset_px": 4.7872,
+        "offset_mm": 0.3748,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.2436,
+        "reasons": []
+      }
+    },
+    {
+      "stencil": 27,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+      "display_name": "Hex fastener #27",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only a thin sliver on the object outline (28 px wide, 42% against background): needs another camera view",
+      "visible_px": 3121,
+      "raw_px": 3131,
+      "bbox": [
+        1236,
+        890,
+        1271,
+        1022
+      ],
+      "centroid": [
+        1250.6,
+        960.2
+      ],
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 28,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+      "display_name": "Hex fastener #28",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "only stray or sliver pixels (18 px, none survive cleaning)",
+      "visible_px": 0,
+      "raw_px": 18,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 29,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+      "display_name": "Hex fastener #29",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "fully occluded in this view (0 px)",
+      "visible_px": 0,
+      "raw_px": 0,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 30,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+      "display_name": "Hex fastener #30",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "fully occluded in this view (0 px)",
+      "visible_px": 0,
+      "raw_px": 0,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 31,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+      "display_name": "Hex fastener #31",
+      "type": "hex",
+      "verdict": "NOT_EVALUABLE",
+      "confidence": null,
+      "margin": null,
+      "needs_review": false,
+      "reason": "fully occluded in this view (0 px)",
+      "visible_px": 0,
+      "raw_px": 0,
+      "bbox": null,
+      "centroid": null,
+      "signals": {
+        "scores": {},
+        "weights": {},
+        "raw": {}
+      },
+      "location": null
+    },
+    {
+      "stencil": 32,
+      "node_id": 0,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+      "display_name": "Hex fastener \u2013 top-right",
+      "type": "hex",
+      "verdict": "PRESENT",
+      "confidence": 0.6401,
+      "margin": 0.1401,
+      "needs_review": false,
+      "reason": null,
+      "visible_px": 5524,
+      "raw_px": 5565,
+      "bbox": [
+        2494,
+        661,
+        2591,
+        724
+      ],
+      "centroid": [
+        2542.4,
+        692.1
+      ],
+      "signals": {
+        "scores": {
+          "cad_edges": 0.4502,
+          "contrast": 1.0,
+          "outline": 0.6533
+        },
+        "weights": {
+          "cad_edges": 0.4444,
+          "contrast": 0.2222,
+          "outline": 0.3333
+        },
+        "raw": {
+          "cad_edges": 0.124,
+          "outline": 0.5113,
+          "contrast": 65.2371
+        }
+      },
+      "location": {
+        "status": "OK",
+        "method": "cad_edges",
+        "dx_px": -4.2046,
+        "dy_px": -1.7343,
+        "offset_px": 4.5483,
+        "offset_mm": 0.3561,
+        "rotation_deg": null,
+        "scale": null,
+        "match_score": 0.124,
+        "reasons": []
+      }
+    }
+  ]
+}

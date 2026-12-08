@@ -1,0 +1,12 @@
+perturbation,decisions,verdict_changes,changes_flagged_for_review,location_flag_changes,details
+darker (x0.70),52,0,0,0,
+brighter (x1.30),52,0,0,0,
+warm white balance,52,0,0,0,
+gamma 0.7,52,0,0,0,
+gamma 1.4,52,0,0,0,
+sensor noise (sigma 8),52,0,0,0,
+defocus blur (sigma 2.5),52,0,0,0,
+JPEG quality 40,52,0,0,0,
+camera shift 25 px,52,0,0,0,
+camera roll 0.8 deg,52,0,0,0,
+camera distance +2%,52,0,0,0,

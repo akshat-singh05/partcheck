@@ -1,0 +1,12 @@
+# Tested with Python 3.12.10 on Windows 11.
+numpy==2.5.5
+scipy==1.18.1
+opencv-python==5.1.0.95
+scikit-image==0.26.0
+pillow==13.0.0
+PyYAML==6.0.4
+typer==0.29.3
+rich==15.0.0
+streamlit==1.68.0
+pandas==3.1.2
+pytest==9.2.0

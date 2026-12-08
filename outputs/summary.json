@@ -1,0 +1,34 @@
+{
+  "sample": "sample_00",
+  "mode": "golden",
+  "margins": {
+    "lowest_present": 0.918680535165008,
+    "highest_absent": 0.3300441175268794
+  },
+  "images": {
+    "BG_00.png": {
+      "present": 13,
+      "absent": 0,
+      "not_evaluable": 19,
+      "displaced": 0
+    },
+    "BG_00_TestImage.png": {
+      "present": 11,
+      "absent": 2,
+      "not_evaluable": 19,
+      "displaced": 0
+    },
+    "BG_00_TestImage2.png": {
+      "present": 13,
+      "absent": 0,
+      "not_evaluable": 19,
+      "displaced": 2
+    },
+    "BG_00_TestImage3.png": {
+      "present": 12,
+      "absent": 1,
+      "not_evaluable": 19,
+      "displaced": 0
+    }
+  }
+}

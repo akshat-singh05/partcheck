@@ -1,0 +1,29 @@
+[theme]
+base = "dark"
+primaryColor = "#38BDF8"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#172033"
+textColor = "#F8FAFC"
+borderColor = "#334155"
+baseRadius = "10px"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#1E293B"
+greenColor = "#22C55E"
+redColor = "#EF4444"
+orangeColor = "#F59E0B"
+grayColor = "#94A3B8"
+
+[theme.sidebar]
+backgroundColor = "#101828"
+secondaryBackgroundColor = "#172033"
+borderColor = "#334155"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+headless = true
+maxUploadSize = 80
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# keep the supplied files byte-for-byte
+data/** -text
+*.png binary
+*.jpg binary
+*.bmp binary
+*.ttf binary

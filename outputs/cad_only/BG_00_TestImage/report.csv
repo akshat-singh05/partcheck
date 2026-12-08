@@ -1,0 +1,33 @@
+﻿image,mode,stencil,name,display_name,verdict,confidence,needs_review,visible_px,score_golden,score_peer,score_cad_edges,score_contrast,score_outline,score_deep,location_status,dx_px,dy_px,offset_mm,rotation_deg,scale,reason
+BG_00_TestImage.png,cad_only,1,side_cover,Side cover #1,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (4378 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,2,box,Box body,PRESENT,1.0000,False,2703937,,,1.0000,1.0000,1.0000,,NOT_CHECKED,0.00,0.00,,,,defines the reference frame (see alignment residual)
+BG_00_TestImage.png,cad_only,3,slanted_plate,Plate #3,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (364 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,4,small_washer_2,Small washer #4,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (708 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,5,small_washer_1,Small washer #5,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (534 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,6,large_washer_5,Washer – bottom-left,PRESENT,0.9561,False,14284,,1.0000,1.0000,0.7294,0.8875,,OK,-0.12,8.30,0.652,,,
+BG_00_TestImage.png,cad_only,7,large_washer_4,Washer – top-left,PRESENT,0.9972,False,25660,,1.0000,0.9859,1.0000,1.0000,,OK,-13.23,7.59,1.198,,,
+BG_00_TestImage.png,cad_only,8,large_washer_3,Washer – bottom-right,PRESENT,0.9606,False,12653,,1.0000,1.0000,0.8733,0.8217,,OK,15.30,5.23,1.270,,,
+BG_00_TestImage.png,cad_only,9,large_washer_2,Washer – center,PRESENT,1.0000,False,17141,,1.0000,1.0000,1.0000,1.0000,,OK,-0.60,6.69,0.528,,,
+BG_00_TestImage.png,cad_only,10,large_washer_1,Washer – top-right,ABSENT,0.0290,False,23382,,0.0000,0.0000,0.2900,0.0000,,,,,,,,
+BG_00_TestImage.png,cad_only,11,M10_nuts_5,M10 nut #11,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (296 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,12,M10_nuts_4,M10 nut #12,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (214 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,13,M10_nuts_3,M10 nut #13,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (199 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,14,M10_nuts_2,M10 nut #14,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (75 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,15,M10_nuts_1,M10 nut #15,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (105 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,16,M8_nuts_3,M8 nut – top-right,PRESENT,0.6146,True,6520,,,0.7034,0.6514,0.4717,,OK,5.49,-8.37,0.786,,,
+BG_00_TestImage.png,cad_only,17,M8_nuts_6,M8 nut #17,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (268 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,18,M8_nuts_5,M8 nut #18,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (115 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,19,M8_nuts_4,M8 nut #19,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (84 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,20,M8_nuts_1,M8 nut #20,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (400 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,21,M8_nuts_2,M8 nut #21,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (115 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,22,hex nut style 1 gradeab_iso-7_BRep_1.019,Bolt head – bottom-right,PRESENT,0.9886,False,20610,,1.0000,1.0000,1.0000,0.9243,,OK,9.82,2.99,0.806,,,
+BG_00_TestImage.png,cad_only,23,hex nut style 1 gradeab_iso-7_BRep_1.020,Bolt head – center,PRESENT,0.9654,False,25161,,1.0000,1.0000,1.0000,0.7690,,OK,-6.93,-1.95,0.565,,,
+BG_00_TestImage.png,cad_only,24,hex nut style 1 gradeab_iso-7_BRep_1.021,Bolt head – top-right,ABSENT,0.0290,False,30882,,0.0000,0.0000,0.2900,0.0000,,,,,,,,
+BG_00_TestImage.png,cad_only,25,hex nut style 1 gradeab_iso-7_BRep_1.017,Bolt head – top-left,PRESENT,0.9982,False,32005,,1.0000,1.0000,1.0000,0.9879,,OK,-11.42,13.59,1.395,,,
+BG_00_TestImage.png,cad_only,26,hex nut style 1 gradeab_iso-7_BRep_1.018,Bolt head – bottom-left,PRESENT,1.0000,False,20537,,1.0000,1.0000,1.0000,1.0000,,OK,-5.12,1.84,0.427,,,
+BG_00_TestImage.png,cad_only,27,hex nut style 1 gradeab_iso-7_BRep_1.003,Hex fastener #27,NOT_EVALUABLE,,False,3143,,,,,,,,,,,,,"only a thin sliver on the object outline (28 px wide, 42% against background): needs another camera view"
+BG_00_TestImage.png,cad_only,28,hex nut style 1 gradeab_iso-7_BRep_1.004,Hex fastener #28,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,"only stray or sliver pixels (18 px, none survive cleaning)"
+BG_00_TestImage.png,cad_only,29,hex nut style 1 gradeab_iso-7_BRep_1.001,Hex fastener #29,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,fully occluded in this view (0 px)
+BG_00_TestImage.png,cad_only,30,hex nut style 1 gradeab_iso-7_BRep_1.002,Hex fastener #30,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,fully occluded in this view (0 px)
+BG_00_TestImage.png,cad_only,31,hex nut style 1 gradeab_iso-7_BRep_1.027,Hex fastener #31,NOT_EVALUABLE,,False,0,,,,,,,,,,,,,fully occluded in this view (0 px)
+BG_00_TestImage.png,cad_only,32,hex nut style 1 gradeab_iso-7_BRep_1.028,Hex fastener – top-right,PRESENT,0.6455,False,5618,,,0.4289,1.0000,0.6979,,OK,-4.46,-0.93,0.358,,,

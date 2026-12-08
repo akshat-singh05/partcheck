@@ -1,0 +1,29 @@
+# Sample 00: one CAD view, one golden photo, three modified test photos.
+# Every number the pipeline uses can be overridden here (defaults: partcheck/config.py).
+sample:
+  name: sample_00
+  data_dir: ../data          # relative to this file
+  cad: FG_00.png             # CAD render
+  mask: Mask_00_00.bmp       # stencil values in the red channel, 0 = background
+  parts: 0000.json           # part name -> stencil value
+  reference: BG_00.png       # golden photo, all parts present (omit for CAD-only)
+  tests:
+    - BG_00.png
+    - BG_00_TestImage.png    # top-right washer and bolt head removed
+    - BG_00_TestImage2.png   # top-right washer and bolt moved and rotated
+    - BG_00_TestImage3.png   # top-left bolt head scribbled out, washer still there
+
+visibility:
+  min_visible_px: 1500       # below this a part is NOT_EVALUABLE (at 4032 px width)
+  min_silhouette_width_px: 48   # thinner slivers sticking out past the outline are NOT_EVALUABLE
+
+scoring:
+  threshold: 0.5             # confidence >= threshold -> PRESENT
+  review_margin: 0.12        # closer than this to the threshold -> flagged for review
+
+location:
+  washer_outer_diameter_mm: 20.0   # ASSUMPTION used for px -> mm; set your washer's real OD
+  offset_tol_mm: 0.6
+  rotation_tol_deg: 10.0
+  scale_tol: 0.07
+  cad_only_offset_tol_mm: 2.5

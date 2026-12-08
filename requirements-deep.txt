@@ -1,0 +1,4 @@
+# Optional: only for --deep and the "Deep features" toggle. CPU is enough.
+-r requirements.txt
+torch==2.15.0
+torchvision==0.29.2
