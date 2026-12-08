@@ -21,16 +21,17 @@ from partcheck.pipeline import GOLDEN, Inspection, PartResult
 
 FONT_DIR = Path(__file__).parent / "assets" / "fonts"
 
-GREEN = (34, 197, 94)
-RED = (239, 68, 68)
-AMBER = (245, 158, 11)
-GREY = (148, 163, 184)
-INK = (11, 17, 32)
-PANEL = (23, 32, 51)
-LINE = (51, 65, 85)
-TEXT = (248, 250, 252)
-MUTED = (148, 163, 184)
+GREEN = (22, 163, 74)
+RED = (220, 38, 38)
+AMBER = (217, 119, 6)
+GREY = (100, 116, 139)
+BG = (255, 255, 255)  # figure background
+PANEL = (246, 247, 251)
+LINE = (226, 232, 240)
+TEXT = (17, 24, 39)
+MUTED = (100, 116, 139)
 WHITE = (255, 255, 255)
+HIDDEN_ON_PHOTO = (226, 232, 240)  # dashed outline of parts that cannot be judged
 
 STATUS_COLOUR = {"present": GREEN, "absent": RED, "displaced": AMBER, "not_evaluable": GREY}
 STATUS_TITLE = {"present": "Present", "absent": "Absent", "displaced": "Displaced",
@@ -94,7 +95,7 @@ class View:
         piece = rgb[max(0, self.y0):min(h, self.y1), max(0, self.x0):min(w, self.x1)]
         pad = (max(0, -self.y0), max(0, self.y1 - h), max(0, -self.x0), max(0, self.x1 - w))
         if any(pad):
-            piece = cv2.copyMakeBorder(piece, *pad, cv2.BORDER_CONSTANT, value=INK)
+            piece = cv2.copyMakeBorder(piece, *pad, cv2.BORDER_CONSTANT, value=BG)
         mode = cv2.INTER_NEAREST if nearest else (cv2.INTER_AREA if self.s < 1 else cv2.INTER_CUBIC)
         return cv2.resize(piece, (self.width, self.height), interpolation=mode)
 
@@ -189,7 +190,7 @@ def paint_parts(canvas: np.ndarray, view: View, inspection: Inspection, u: float
         for contour in contour_of(result):
             points = view.points(contour)
             if status == "not_evaluable":
-                _dashed(out, points, GREY, int(round(2.5 * u)), 10 * u, 7 * u)
+                _dashed(out, points, HIDDEN_ON_PHOTO, int(round(2.5 * u)), 10 * u, 7 * u)
             else:
                 thick = 5 if status == "absent" else 2 if structure else 3
                 if status == "absent":
@@ -212,7 +213,7 @@ def _wrap(text: str, f: ImageFont.FreeTypeFont, width: float) -> list[str]:
 
 def header(width: int, u: float, title: str, subtitle: str, counts: dict[str, int]) -> Image.Image:
     """Title bar with one count chip per status."""
-    bar = Image.new("RGB", (width, int(104 * u)), INK)
+    bar = Image.new("RGB", (width, int(104 * u)), BG)
     draw = ImageDraw.Draw(bar)
     draw.text((32 * u, 18 * u), title, font=font(int(32 * u), True), fill=TEXT)
     draw.text((33 * u, 64 * u), subtitle, font=font(int(19 * u)), fill=MUTED)
@@ -243,7 +244,7 @@ def footer(width: int, u: float, inspection: Inspection, note: str = "") -> Imag
     if note:
         lines += _wrap(note, body, width - 64 * u)
     height = int((66 + 27 * len(lines) + 10) * u)
-    bar = Image.new("RGB", (width, height), INK)
+    bar = Image.new("RGB", (width, height), BG)
     draw = ImageDraw.Draw(bar)
     x, y = 32 * u, 34 * u
     items = [("present", "present in CAD and photo"), ("absent", "absent in photo (hatched)"),
@@ -259,7 +260,7 @@ def footer(width: int, u: float, inspection: Inspection, note: str = "") -> Imag
 
 def stack(images: list[Image.Image], gap: int = 0) -> Image.Image:
     width = max(i.width for i in images)
-    out = Image.new("RGB", (width, sum(i.height for i in images) + gap * (len(images) - 1)), INK)
+    out = Image.new("RGB", (width, sum(i.height for i in images) + gap * (len(images) - 1)), BG)
     y = 0
     for image in images:
         out.paste(image, (0, y))
@@ -338,11 +339,11 @@ def _labels(image: Image.Image, view: View, inspection: Inspection, u: float) ->
                 start, elbow = (x, top + card_h / 2), (right_edge + 24 * u, top + card_h / 2)
             colour = STATUS_COLOUR[status_of(result)]
             path = [start, elbow, (float(anchor[0]), float(anchor[1]))]
-            draw.line(path, fill=(11, 17, 32, 210), width=max(1, int(6 * u)), joint="curve")
+            draw.line(path, fill=(255, 255, 255, 220), width=max(1, int(6 * u)), joint="curve")
             draw.line(path, fill=colour + (255,), width=max(1, int(2.5 * u)), joint="curve")
             cards.append((x, top, w, title, sub, colour, anchor))
     for x, top, w, title, sub, colour, anchor in cards:
-        draw.rounded_rectangle((x, top, x + w, top + card_h), radius=10 * u, fill=INK + (232,),
+        draw.rounded_rectangle((x, top, x + w, top + card_h), radius=10 * u, fill=BG + (242,),
                                outline=colour + (255,), width=max(1, int(2 * u)))
         draw.text((x + 18 * u, top + 9 * u), title, font=title_font, fill=TEXT)
         draw.text((x + 18 * u, top + 35 * u), sub, font=sub_font, fill=colour)
@@ -421,7 +422,7 @@ def _badges(image: Image.Image, view: View, inspection: Inspection, u: float) ->
             x, y = part.center[0] + 0.45 * part.diameter + 18, part.center[1] - 0.2 * part.diameter
         cx, cy = view.points([[x, y]])[0]
         r = 15 * u
-        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=INK, outline=STATUS_COLOUR[status_of(result)],
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=BG, outline=STATUS_COLOUR[status_of(result)],
                      width=max(2, int(3 * u)))
         draw.text((cx, cy), str(part.stencil), font=f, fill=TEXT, anchor="mm")
     return image
@@ -432,7 +433,7 @@ def _key_table(width: int, u: float, inspection: Inspection) -> Image.Image:
     columns = 3
     per_column = int(np.ceil(len(rows) / columns))
     row_h = 36 * u
-    image = Image.new("RGB", (width, int(per_column * row_h + 28 * u)), INK)
+    image = Image.new("RGB", (width, int(per_column * row_h + 28 * u)), BG)
     draw = ImageDraw.Draw(image)
     column_w = (width - 48 * u) / columns
     name_font, value_font = font(int(19 * u)), font(int(18 * u), True)
@@ -461,7 +462,7 @@ def side_by_side(inspection: Inspection, width: int = 2000) -> Image.Image:
         (real_title, paint_parts(view.image(inspection.test_rgb), view, inspection, u * 0.8), True),
         (heat_title, view.image(difference_map(inspection)), False),
     ]
-    body = Image.new("RGB", (width, view.height + int(46 * u)), INK)
+    body = Image.new("RGB", (width, view.height + int(46 * u)), BG)
     draw = ImageDraw.Draw(body)
     for i, (title, pixels, badges) in enumerate(panels):
         x = gap + i * (panel_w + gap)
@@ -524,12 +525,12 @@ def zoom_strip(inspection: Inspection, width: int = 2000) -> Image.Image | None:
             row.paste(Image.fromarray(crop), (int(x), int(80 * u)))
             tag = font(int(18 * u), True)
             draw.rounded_rectangle((x + 8 * u, 88 * u, x + 22 * u + tag.getlength(name), 118 * u), radius=6 * u,
-                                   fill=INK)
+                                   fill=BG)
             draw.text((x + 15 * u, 103 * u), name, font=tag, fill=TEXT, anchor="lm")
             x += size + 14 * u
         _signal_bars(draw, result, inspection, x + 24 * u, 90 * u, width - 32 * u - (x + 24 * u), u)
         rows.append(row)
-    u_title = Image.new("RGB", (width, int(70 * u)), INK)
+    u_title = Image.new("RGB", (width, int(70 * u)), BG)
     ImageDraw.Draw(u_title).text(
         (32 * u, 35 * u), f"Evidence for flagged parts · {inspection.image_name} · threshold {inspection.threshold:.0%}",
         font=font(int(27 * u), True), fill=TEXT, anchor="lm")
@@ -549,7 +550,7 @@ def _signal_bars(draw: ImageDraw.ImageDraw, result: PartResult, inspection: Insp
         draw.text((x, top + 8 * u), title, font=value_font if final else name_font, fill=TEXT, anchor="lm")
         draw.text((x, top + 27 * u), note, font=font(int(13 * u)), fill=MUTED, anchor="lm")
         draw.rounded_rectangle((x + label_w, top + 4 * u, x + label_w + bar_w, top + 24 * u), radius=10 * u,
-                               fill=INK)
+                               fill=LINE)
         colour = GREEN if value >= inspection.threshold else RED
         if value > 0.02:
             draw.rounded_rectangle((x + label_w, top + 4 * u, x + label_w + bar_w * value, top + 24 * u),
@@ -696,7 +697,7 @@ def location_view(inspection: Inspection, width: int = 2000) -> Image.Image:
                   if inspection.mm_per_px else "no scale reference: pixel units only")
     method = ("measured against the golden photo" if inspection.mode == GOLDEN else
               "measured against the CAD silhouette only (coarse: about ±2 mm, rotation not judged)")
-    note = Image.new("RGB", (width, int(92 * u)), INK)
+    note = Image.new("RGB", (width, int(92 * u)), BG)
     nd = ImageDraw.Draw(note)
     nd.text((32 * u, 30 * u), "White dashed = expected position · amber = measured position · red arrow = shift of "
             "the centre · amber arc = rotation · green = within tolerance", font=font(int(19 * u)), fill=TEXT,
@@ -725,7 +726,7 @@ def mask_overlay(photo: np.ndarray, inspection: Inspection, width: int = 2000) -
         if result.part.mask is not None:
             x, y = view.points([result.part.centroid])[0]
             draw.text((x, y), str(result.part.stencil), font=font(int(28 * u), True), fill=WHITE, anchor="mm",
-                      stroke_width=max(2, int(3 * u)), stroke_fill=INK)
+                      stroke_width=max(2, int(3 * u)), stroke_fill=TEXT)
     return image
 
 

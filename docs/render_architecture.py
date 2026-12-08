@@ -9,8 +9,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "partcheck" / "assets" / "fonts"
 
-INK, PANEL, TEXT, MUTED = (11, 17, 32), (23, 32, 51), (248, 250, 252), (148, 163, 184)
-BLUE, AMBER, GREEN, VIOLET, LINE = (56, 189, 248), (245, 158, 11), (34, 197, 94), (167, 139, 250), (100, 116, 139)
+INK, PANEL, TEXT, MUTED = (255, 255, 255), (246, 247, 251), (17, 24, 39), (71, 85, 105)
+BLUE, AMBER, GREEN, VIOLET, LINE = (79, 70, 229), (217, 119, 6), (22, 163, 74), (147, 51, 234), (148, 163, 184)
 
 W, H = 2400, 1580
 BOX_W = 620

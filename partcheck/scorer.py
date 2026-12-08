@@ -59,6 +59,13 @@ def calibrate(raw: dict[str, float], reference: dict[str, float] | None, kind: s
     return scores
 
 
+def is_exemplar(raw: dict[str, float], kind: str, cfg: ScoringConfig) -> bool:
+    """Does a part show enough evidence of its own to serve as an example for its siblings?"""
+    scores = calibrate(raw, None, kind, cfg)
+    own = [scores[k] for k in ("cad_edges", "contrast", "outline") if k in scores]
+    return bool(own) and sum(own) / len(own) >= cfg.peer_exemplar_min
+
+
 def decide(scores: dict[str, float], golden_mode: bool, cfg: ScoringConfig) -> Decision:
     """Weighted mean over the available signals, then threshold."""
     table = dict(cfg.weights_golden if golden_mode else cfg.weights_cad_only)

@@ -99,7 +99,7 @@ flowchart LR
 | Signal | Question it answers | Golden | CAD-only |
 |---|---|---|---|
 | Golden-sample similarity | Does this spot look like the known-good photo? (NCC, SSIM, histogram, after searching small shifts and rotations) | 60% | – |
-| Sibling consistency | Does this washer look like the other washers in the same photo? | 15% | 55% |
+| Sibling consistency | Does this washer look like a real washer? Compared with its siblings in the golden photo, or, without one, only with siblings that show evidence of their own | 15% | 55% |
 | CAD edge agreement | Do the edge directions match the CAD render? | 10% | 20% |
 | Contrast to surroundings | Does it stand out from the surface around it? A painted-over part does not | 10% | 10% |
 | Silhouette | Is the expected outline there? | 5% | 15% |
@@ -156,8 +156,11 @@ The supplied test photos are digital edits: **98.7–99.7% of their pixels are i
 * **Golden mode:** none of 572 decisions changed ([data](outputs/robustness_golden.csv)).
 * **CAD-only mode:** 10 verdicts changed, all on the removed bolt head #25 or the threaded stud #32. 8 of them were flagged for review; 2 were not. One location flag also changed ([data](outputs/robustness_cad_only.csv)).
 
+**Several parts missing at once.** The supplied photos remove at most two parts, so every combination of the five washer + bolt-head positions was also painted out (31 photos, plate-colored fill like the supplied edits): neither mode missed a removed part or raised a false alarm.
+
 ## Assumptions and limitations
 
+* **Leftover marks can pass as a part.** With a messier simulated removal that left smudges and highlights, 6 of 60 removed parts were read as present; 5 of those 6 were flagged for review.
 * **Same camera pose as the CAD render.** Small shifts are corrected; other viewpoints are refused.
 * **Four photos of one sample.** Real defects photographed again on a fixed station are needed before any accuracy claim.
 * **Millimetres are only as good as the assumed washer size.** One 2D view cannot measure depth or true 3D size, and parts on other surfaces (the inner-wall nut) are only approximate.

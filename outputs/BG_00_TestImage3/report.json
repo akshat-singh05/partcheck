@@ -263,7 +263,7 @@
           "ssim": 1.0,
           "hist": 0.9886,
           "zncc_at_expected": 0.9891,
-          "peer": 0.6122
+          "peer": 0.6606
         }
       },
       "location": {
@@ -387,7 +387,7 @@
           "ssim": 1.0,
           "hist": 0.9851,
           "zncc_at_expected": 0.994,
-          "peer": 0.5763
+          "peer": 0.597
         }
       },
       "location": {
@@ -449,7 +449,7 @@
           "ssim": 0.9999,
           "hist": 0.9919,
           "zncc_at_expected": 0.9913,
-          "peer": 0.6184
+          "peer": 0.6947
         }
       },
       "location": {
@@ -511,7 +511,7 @@
           "ssim": 1.0,
           "hist": 0.9883,
           "zncc_at_expected": 0.9904,
-          "peer": 0.6393
+          "peer": 0.6931
         }
       },
       "location": {
@@ -852,7 +852,7 @@
           "ssim": 1.0,
           "hist": 0.9866,
           "zncc_at_expected": 0.9956,
-          "peer": 0.6079
+          "peer": 0.618
         }
       },
       "location": {

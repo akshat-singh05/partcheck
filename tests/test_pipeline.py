@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import cv2
 import numpy as np
 import pytest
 from PIL import Image
@@ -114,6 +115,22 @@ def test_small_camera_shift_and_exposure_change(inspectors, photos):
     changed = np.clip(np.roll(rgb, (-14, 25), axis=(0, 1)) * 0.75, 0, 255).astype(np.uint8)
     inspection = inspectors[GOLDEN].inspect(changed, "changed")
     assert stencils(inspection, scorer.ABSENT) == {10, 24}
+
+
+def test_many_missing_parts_do_not_vouch_for_each_other(inspectors, photos):
+    """All five washer + bolt positions painted over: look-alike bare patches must not pass."""
+    golden = inspectors[GOLDEN]
+    parts = {p.stencil: p for p in golden.frame.parts}
+    image = photos["BG_00.png"].copy()
+    for washer in (6, 7, 8, 9, 10):
+        mask = np.zeros(image.shape[:2], np.uint8)
+        cv2.fillConvexPoly(mask, parts[washer].hull().astype(np.int32), 255)
+        inner = cv2.dilate(mask, np.ones((61, 61), np.uint8)) > 0
+        ring = (cv2.dilate(mask, np.ones((121, 121), np.uint8)) > 0) & ~inner & parts[2].full_mask(mask.shape)
+        image[inner] = np.median(image[ring], axis=0)
+    for inspector in inspectors.values():
+        inspection = inspector.inspect(image, "all removed")
+        assert stencils(inspection, scorer.ABSENT) == {6, 7, 8, 9, 10, 22, 23, 24, 25, 26}
 
 
 def test_deterministic(inspectors, photos, results):

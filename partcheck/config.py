@@ -138,6 +138,9 @@ class ScoringConfig:
         }
     )
     deep_weight: float = 0.20
+    # CAD-only mode: a sibling is used as an example only if its own edges, contrast and silhouette
+    # average at least this (otherwise several missing parts would "confirm" each other)
+    peer_exemplar_min: float = 0.5
 
 
 @dataclass

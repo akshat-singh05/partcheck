@@ -142,6 +142,7 @@ class Inspector:
         self.reference: signals.Photo | None = None
         self.frame: _Frame | None = None
         self.reference_values: dict[int, dict[str, float]] = {}
+        self.reference_histograms: dict[int, np.ndarray] = {}
         if mode == GOLDEN:
             if reference_rgb is None:
                 if cfg.sample.reference is None:
@@ -149,8 +150,11 @@ class Inspector:
                 reference_rgb = load_rgb(cfg.sample.reference)
             self.reference = signals.prepare_photo(self._fit(reference_rgb, "reference"))
             self.frame = self._build_frame(self.reference)
-            self.reference_values = {p.stencil: self._structural(self.reference, self.frame, p)[0]
-                                     for p in self.frame.parts if p.evaluable}
+            for part in self.frame.parts:
+                if part.evaluable:
+                    raw, _, histogram = self._structural(self.reference, self.frame, part)
+                    self.reference_values[part.stencil] = raw
+                    self.reference_histograms[part.stencil] = histogram
 
     # ------------------------------------------------------------------ preparation
 
@@ -224,6 +228,26 @@ class Inspector:
             raw["deep"] = self.deep.similarity(ref_crop, test_crop)
         return raw, pose
 
+    def _compare_with_siblings(self, parts: list[Part], measured: dict[int, dict[str, float]],
+                               histograms: dict[int, np.ndarray]) -> None:
+        """Add the ``peer`` measurement: does a part look like other, real parts of its type?
+
+        Examples come from the golden photo when there is one. Without it, only
+        siblings with evidence of their own count, so bare surfaces cannot
+        vouch for each other.
+        """
+        for part in parts:
+            siblings = [o for o in parts if o.label == part.label and o.stencil != part.stencil]
+            if part.kind == "structure" or len(siblings) < 2:
+                continue
+            if self.mode == GOLDEN:
+                examples = [self.reference_histograms[o.stencil] for o in siblings]
+            else:
+                examples = [histograms[o.stencil] for o in siblings
+                            if scorer.is_exemplar(measured[o.stencil], o.kind, self.cfg.scoring)]
+            if examples:
+                measured[part.stencil]["peer"] = signals.peer_similarity(histograms[part.stencil], examples)
+
     # ------------------------------------------------------------------ inspection
 
     def _pose_check(self, alignments: dict[str, dict]) -> tuple[float, float]:
@@ -277,11 +301,7 @@ class Inspector:
                 measured[part.stencil], histograms[part.stencil] = raw, histogram
                 poses[part.stencil] = (pose, method)
 
-        for part in evaluable:  # peer consistency needs every histogram first
-            siblings = [histograms[o.stencil] for o in evaluable
-                        if o.label == part.label and o.stencil != part.stencil]
-            if part.kind != "structure" and len(siblings) >= 2:
-                measured[part.stencil]["peer"] = signals.peer_similarity(histograms[part.stencil], siblings)
+        self._compare_with_siblings(evaluable, measured, histograms)
 
         results: list[PartResult] = []
         golden = self.mode == GOLDEN

@@ -35,44 +35,58 @@ ORDER = {"absent": 0, "displaced": 1, "present": 2, "not_evaluable": 3}
 
 CSS = """
 <style>
-.block-container {padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1500px;}
+.block-container {padding-top: 2rem; padding-bottom: 3rem; max-width: 1440px;}
 header[data-testid="stHeader"] {background: transparent;}
-.pc-title {font-size: 1.75rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2;}
-.pc-title span {color: #38BDF8;}
-.pc-sub {color: #94A3B8; font-size: 0.93rem; margin-top: 0.15rem;}
-.pc-banner {border-radius: 12px; padding: 0.8rem 1.1rem; margin: 0.9rem 0 0.8rem; border: 1px solid;
-            display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap;}
-.pc-banner b {font-size: 1.05rem; letter-spacing: 0.04em;}
-.pc-banner span {color: #CBD5E1; font-size: 0.93rem;}
-.pc-fail {background: rgba(239,68,68,0.12); border-color: #EF4444;} .pc-fail b {color: #F87171;}
-.pc-warn {background: rgba(245,158,11,0.12); border-color: #F59E0B;} .pc-warn b {color: #FBBF24;}
-.pc-pass {background: rgba(34,197,94,0.12); border-color: #22C55E;} .pc-pass b {color: #4ADE80;}
-.pc-kpis {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin-bottom: 0.6rem;}
-.pc-kpi {background: #172033; border: 1px solid #334155; border-left: 5px solid var(--accent);
-         border-radius: 12px; padding: 0.75rem 1rem;}
-.pc-kpi .label {color: #94A3B8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.09em;}
-.pc-kpi .value {font-size: 2.15rem; font-weight: 750; color: var(--accent); line-height: 1.15;}
-.pc-kpi .hint {color: #94A3B8; font-size: 0.8rem;}
+.pc-brand {font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #FFFFFF;}
+.pc-brand span {color: #A5B4FC;}
+.pc-tagline {color: #C7D2FE; font-size: 0.9rem;}
+.pc-head {background: linear-gradient(120deg, #4338CA 0%, #6D28D9 100%); border-radius: 18px;
+          padding: 1.15rem 1.4rem; box-shadow: 0 10px 24px rgba(67,56,202,0.18);}
+.pc-title {font-size: 1.65rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; color: #FFFFFF;}
+.pc-sub {color: #E0E7FF; font-size: 0.92rem; margin-top: 0.2rem;}
+.pc-banner {border-radius: 14px; padding: 0.85rem 1.1rem; margin: 0.9rem 0; border: 1px solid;
+            border-left-width: 6px; display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap;}
+.pc-banner b {font-size: 1.02rem; letter-spacing: 0.05em;}
+.pc-banner span {color: #334155; font-size: 0.94rem;}
+.pc-fail {background: #FEF2F2; border-color: #DC2626;} .pc-fail b {color: #B91C1C;}
+.pc-warn {background: #FFFBEB; border-color: #D97706;} .pc-warn b {color: #B45309;}
+.pc-pass {background: #F0FDF4; border-color: #16A34A;} .pc-pass b {color: #15803D;}
+.pc-kpis {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 0.8rem;}
+.pc-kpi {background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid var(--accent);
+         border-radius: 14px; padding: 0.8rem 1.1rem; box-shadow: 0 2px 8px rgba(15,23,42,0.05);}
+.pc-kpi .label {color: #64748B; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+                letter-spacing: 0.09em;}
+.pc-kpi .value {font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1.15;}
+.pc-kpi .hint {color: #64748B; font-size: 0.8rem;}
 .pc-kpi.alert {animation: pc-pulse 1.8s ease-in-out infinite;
-  background: repeating-linear-gradient(45deg, rgba(239,68,68,0.13) 0 8px, #172033 8px 16px);}
-@keyframes pc-pulse {0%,100% {box-shadow: 0 0 0 0 rgba(239,68,68,0.0);}
-                     50% {box-shadow: 0 0 0 5px rgba(239,68,68,0.28);}}
+  background: repeating-linear-gradient(45deg, #FEE2E2 0 8px, #FFFFFF 8px 16px);}
+@keyframes pc-pulse {0%,100% {box-shadow: 0 0 0 0 rgba(220,38,38,0.0);}
+                     50% {box-shadow: 0 0 0 5px rgba(220,38,38,0.20);}}
 @media (max-width: 800px) {.pc-kpis {grid-template-columns: repeat(2, minmax(0, 1fr));}}
+[data-testid="stMain"] [data-testid="stImage"] img {border-radius: 12px; border: 1px solid #E2E8F0;}
+[data-testid="stMain"] [data-testid="stExpander"] {background: #FFFFFF; border-radius: 12px;}
+[data-testid="stTabs"] [role="tablist"] {background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
+    padding: 5px; gap: 6px; box-shadow: 0 2px 8px rgba(15,23,42,0.05);}
+[data-testid="stTabs"] [role="tab"] {border-radius: 10px; padding: 0 1.1rem; height: 2.4rem;}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {background: #4F46E5;}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p {color: #FFFFFF; font-weight: 700;}
+[data-testid="stTabs"] .react-aria-SelectionIndicator, [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+[data-testid="stTabs"] [data-baseweb="tab-border"] {display: none;}
 .pc-signal {margin-bottom: 0.55rem;}
 .pc-signal .row {display: flex; justify-content: space-between; font-size: 0.85rem;}
-.pc-signal .row small {color: #94A3B8;}
-.pc-signal .track {background: #0B1120; border-radius: 6px; height: 9px; position: relative; margin-top: 3px;}
+.pc-signal .row small {color: #64748B;}
+.pc-signal .track {background: #E2E8F0; border-radius: 6px; height: 9px; position: relative; margin-top: 3px;}
 .pc-signal .fill {height: 9px; border-radius: 6px;}
-.pc-signal .mark {position: absolute; top: -3px; width: 2px; height: 15px; background: #F8FAFC;}
+.pc-signal .mark {position: absolute; top: -3px; width: 2px; height: 15px; background: #111827;}
 </style>
 """
 
 PIPELINE_DOT = """
 digraph {
   rankdir=LR; bgcolor="transparent"; nodesep=0.25; ranksep=0.35;
-  node [shape=box style="rounded,filled" fillcolor="#172033" color="#38BDF8" fontcolor="#F8FAFC"
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F46E5" fontcolor="#111827"
         fontname="Helvetica" fontsize=11 margin="0.14,0.08"];
-  edge [color="#64748B" arrowsize=0.7];
+  edge [color="#94A3B8" arrowsize=0.7];
   inputs [label="CAD render + stencil mask\\n+ part-name JSON"];
   photo [label="Real photo\\n(+ golden photo)"];
   parts [label="Per-part regions\\nvisible enough?"];
@@ -120,8 +134,8 @@ def figure(key: str, kind: str, _inspection: Inspection) -> bytes:
 def sidebar() -> tuple[str, str, bool, Path | bytes | None, str, Config]:
     """Collect every choice. Returns (config, mode, deep, photo, photo name, tuned config)."""
     with st.sidebar:
-        st.markdown('<div class="pc-title">Part<span>Check</span></div>'
-                    '<div class="pc-sub">CAD vs real part verification</div>', unsafe_allow_html=True)
+        st.markdown('<div class="pc-brand">Part<span>Check</span></div>'
+                    '<div class="pc-tagline">CAD vs real part verification</div>', unsafe_allow_html=True)
         st.divider()
         configs = sorted(CONFIG_DIR.glob("*.yaml"))
         if not configs:
@@ -183,9 +197,9 @@ def tolerance_controls(cfg: Config, mode: str) -> Config:
 
 def headline(inspection: Inspection) -> None:
     mode = "golden-sample mode" if inspection.mode == GOLDEN else "CAD-only mode"
-    st.markdown(f'<div class="pc-title">Assembly inspection</div><div class="pc-sub">'
+    st.markdown(f'<div class="pc-head"><div class="pc-title">Assembly inspection</div><div class="pc-sub">'
                 f'{html.escape(inspection.sample)} · {html.escape(inspection.image_name)} · {mode} · '
-                f'analysed in {inspection.runtime_s:.1f} s</div>', unsafe_allow_html=True)
+                f'analyzed in {inspection.runtime_s:.1f} s</div></div>', unsafe_allow_html=True)
 
     counts = inspection.counts()
     evaluated = counts["present"] + counts["absent"]
@@ -210,11 +224,11 @@ def headline(inspection: Inspection) -> None:
                 unsafe_allow_html=True)
 
     cards = [
-        ("Present", counts["present"], "#22C55E", f"of {evaluated} evaluable parts", ""),
-        ("Absent", counts["absent"], "#EF4444", "in CAD, not in the photo", " alert" if counts["absent"] else ""),
-        ("Not evaluable", counts["not_evaluable"], "#94A3B8",
+        ("Present", counts["present"], "#16A34A", f"of {evaluated} evaluable parts", ""),
+        ("Absent", counts["absent"], "#DC2626", "in CAD, not in the photo", " alert" if counts["absent"] else ""),
+        ("Not evaluable", counts["not_evaluable"], "#64748B",
          "hidden from this view" if inspection.pose_ok else "photo could not be registered", ""),
-        ("Displaced", counts["displaced"], "#F59E0B", "present, but moved or rotated", ""),
+        ("Displaced", counts["displaced"], "#D97706", "present, but moved or rotated", ""),
     ]
     st.markdown('<div class="pc-kpis">' + "".join(
         f'<div class="pc-kpi{extra}" style="--accent:{colour}"><div class="label">{label}</div>'
@@ -257,7 +271,7 @@ def table_rows(results: list[PartResult]) -> pd.DataFrame:
 
 def signal_bars(result: PartResult, threshold: float) -> str:
     def bar(title: str, note: str, value: float, mark: bool = False) -> str:
-        colour = "#22C55E" if value >= threshold else "#EF4444"
+        colour = "#16A34A" if value >= threshold else "#DC2626"
         line = f'<div class="mark" style="left:{threshold:.0%}"></div>' if mark else ""
         return (f'<div class="pc-signal"><div class="row"><span>{title} <small>{note}</small></span>'
                 f'<b>{value:.2f}</b></div><div class="track"><div class="fill" '
@@ -368,7 +382,8 @@ def main() -> None:
     st.html(CSS)
     config_path, mode, deep, photo, name, tuned = sidebar()
     if photo is None:
-        st.markdown('<div class="pc-title">Assembly inspection</div>', unsafe_allow_html=True)
+        st.markdown('<div class="pc-head"><div class="pc-title">Assembly inspection</div></div>',
+                    unsafe_allow_html=True)
         st.info("Upload a photo of the assembly, taken from the same viewpoint as the CAD render.",
                 icon=":material/upload_file:")
         about()
