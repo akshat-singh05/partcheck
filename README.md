@@ -32,7 +32,7 @@ The system also runs **without a golden photo** (CAD-only mode). It is a weaker 
 
 ## Quick start
 
-Python 3.12 or newer (tested with 3.12.10 on Windows 11). Run from the project folder, ideally inside a virtual environment.
+Python 3.12 (tested with 3.12.10 on Windows 11). Run from the project folder, ideally inside a virtual environment.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -46,7 +46,7 @@ python -m partcheck run --config configs/sample_00.yaml --out outputs/
 python -m streamlit run app.py
 ```
 
-The CLI analyzes the four 12 MP photos in about 12 s on a laptop CPU, then writes for each one: `annotated_real.png`, `annotated_cad.png`, `panel.png`, `zoom.png` (flagged parts only), `location.png`, `report.json` and `report.csv`.
+The CLI analyzes the four 12 MP photos in 12–15 s on a laptop CPU, spends about 10 s drawing, and writes for each one: `annotated_real.png`, `annotated_cad.png`, `panel.png`, `zoom.png` (flagged parts only), `location.png`, `report.json` and `report.csv`.
 
 <details>
 <summary>More commands, your own data, and troubleshooting</summary>
